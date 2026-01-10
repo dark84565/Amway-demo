@@ -7,7 +7,10 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import java.time.LocalDateTime;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
 
@@ -27,11 +30,17 @@ public class LotteryCampaignPrizeEntity {
     @Column(name = "lottery_campaign_id", nullable = false)
     private Long lotteryCampaignId;
 
-    @Column(name = "lottery_prize_id", nullable = false)
-    private Long lotteryPrizeId;
+    @Column(name = "name", nullable = false)
+    private String name;
+
+    @Column(name = "segment_no", nullable = false)
+    private Integer segmentNo;
 
     @Column(name = "quantity", nullable = false)
     private Integer quantity;
+
+    @Column(name = "probability_bp", nullable = false)
+    private Integer probabilityBp;
 
     @CreatedDate
     @Column(name = "create_time", nullable = false)

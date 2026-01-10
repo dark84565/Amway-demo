@@ -1,11 +1,3 @@
-CREATE TABLE `lottery_prize` (
-`id` BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY COMMENT '主鍵',
-`name` VARCHAR(64) NOT NULL COMMENT '獎品名稱',
-`quantity` INT NOT NULL COMMENT '庫存量',
-`created_time` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '創建時間',
-`updated_time` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新時間'
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4COLLATE=utf8mb4_0900_ai_ci COMMENT='獎品表';
-
 CREATE TABLE `lottery_campaign` (
 `id` BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY COMMENT '主鍵',
 `name` VARCHAR(64) NOT NULL COMMENT '抽獎活動名稱',
@@ -17,12 +9,14 @@ CREATE TABLE `lottery_campaign` (
 CREATE TABLE `lottery_campaign_prize` (
 `id` BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY COMMENT '主鍵',
 `lottery_campaign_id` BIGINT NOT NULL COMMENT '抽獎活動ID',
-`lottery_prize_id` BIGINT NOT NULL COMMENT '獎品ID',
+`name` VARCHAR(64) NOT NULL COMMENT '獎品名稱',
+`segment_no` INT NOT NULL COMMENT '獎品編號',
 `quantity` INT NOT NULL COMMENT '庫存量',
+`probability_bp` INT NOT NULL COMMENT '中獎機率（萬分比）',
 `created_time` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '創建時間',
 `updated_time` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新時間',
-UNIQUE KEY `uk_lottery_campaign_id_lottery_prize_id` (lottery_campaign_id, lottery_prize_id)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4COLLATE=utf8mb4_0900_ai_ci COMMENT='抽獎活動獎品關聯表';
+UNIQUE KEY `uk_lottery_campaign_id_segment_no` (`lottery_campaign_id`, `segment_no`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4COLLATE=utf8mb4_0900_ai_ci COMMENT='抽獎活動獎品表';
 
 CREATE TABLE `lottery_ticket` (
 `id` BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY COMMENT '主鍵',
