@@ -5,7 +5,7 @@ import static org.apache.commons.lang3.ObjectUtils.notEqual;
 
 import com.amway.demo.controller.admin.request.LotteryCampaignUpsertRequest;
 import com.amway.demo.controller.admin.response.LotteryCampaignResponse;
-import com.amway.demo.converter.LotteryConverter;
+import com.amway.demo.service.admin.converter.LotteryConverter;
 import com.amway.demo.entity.LotteryCampaignEntity;
 import com.amway.demo.entity.LotteryCampaignPrizeEntity;
 import com.amway.demo.repository.LotteryCampaignPrizeRepository;

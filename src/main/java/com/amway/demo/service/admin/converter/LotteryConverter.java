@@ -1,4 +1,4 @@
-package com.amway.demo.converter;
+package com.amway.demo.service.admin.converter;
 
 import com.amway.demo.controller.admin.request.LotteryCampaignUpsertRequest;
 import com.amway.demo.controller.admin.request.LotteryCampaignPrizeUpsertRequest;

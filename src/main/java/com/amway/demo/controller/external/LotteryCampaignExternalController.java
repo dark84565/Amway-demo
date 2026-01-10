@@ -1,9 +1,11 @@
 package com.amway.demo.controller.external;
 
+import com.amway.demo.annotation.Authentication;
 import com.amway.demo.controller.external.request.LotteryDrawRequest;
 import com.amway.demo.controller.external.response.LotteryCampaignResponse;
 import com.amway.demo.controller.external.response.LotteryDrawRecordResponse;
 import com.amway.demo.controller.external.response.LotteryDrawResponse;
+import com.amway.demo.enums.UserRole;
 import com.amway.demo.service.external.LotteryCampaignExternalService;
 import jakarta.validation.Valid;
 import java.util.List;
@@ -25,13 +27,15 @@ public class LotteryCampaignExternalController {
 
     private final LotteryCampaignExternalService lotteryCampaignService;
 
+    @Authentication(requiredRole = UserRole.GUEST)
     @GetMapping("/{campaignId}")
     public ResponseEntity<LotteryCampaignResponse> getLotteryCampaign(
         @PathVariable Long campaignId) {
 
-        return ResponseEntity.ok(null);
+        return ResponseEntity.ok(lotteryCampaignService.getLotteryCampaign(campaignId));
     }
 
+    @Authentication
     @PostMapping("/draw")
     public ResponseEntity<LotteryDrawResponse> draw(
         @RequestBody @Valid LotteryDrawRequest request) {
@@ -39,6 +43,7 @@ public class LotteryCampaignExternalController {
         return ResponseEntity.ok(null);
     }
 
+    @Authentication
     @GetMapping("/draw-record")
     public ResponseEntity<List<LotteryDrawRecordResponse>> getDrawRecord() {
 
