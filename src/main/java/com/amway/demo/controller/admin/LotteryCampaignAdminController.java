@@ -27,14 +27,20 @@ public class LotteryCampaignAdminController {
     public ResponseEntity<Long> createLotteryCampaign(
         @RequestBody LotteryCampaignUpsertRequest request) {
 
-        return ResponseEntity.ok(lotteryCampaignService.upsertCampaign(request));
+        return ResponseEntity.ok(lotteryCampaignService.createCampaign(request));
     }
 
+    /**
+     * 更新獎池
+     *
+     * @param request
+     * @return 抽獎活ID
+     */
     @PutMapping
-    public ResponseEntity<Long> updateLotteryCampaign(
+    public ResponseEntity<Long> updateLotteryCampaignPrize(
         @RequestBody LotteryCampaignUpsertRequest request) {
 
-        return ResponseEntity.ok(lotteryCampaignService.upsertCampaign(request));
+        return ResponseEntity.ok(lotteryCampaignService.updateCampaignPrize(request));
     }
 
     @DeleteMapping("/{campaignId}")

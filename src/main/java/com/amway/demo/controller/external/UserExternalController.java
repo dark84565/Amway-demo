@@ -26,7 +26,7 @@ public class UserExternalController {
     public ResponseEntity<String> login() {
 
         var claims = new HashMap<String, Object>();
-        claims.put("uid", "abcd1234");
+        claims.put("uid", "12345678");
         claims.put("role", UserRole.USER);
 
         String jwt = JwtUtils.generateJwt(privateKey, claims);

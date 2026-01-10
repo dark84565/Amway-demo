@@ -8,7 +8,10 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import java.time.LocalDateTime;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
 
@@ -17,6 +20,9 @@ import org.springframework.data.annotation.LastModifiedDate;
  */
 @Data
 @Entity
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
 @Table(name = "lottery_user_counter")
 public class LotteryUserCounterEntity {
 
@@ -24,6 +30,12 @@ public class LotteryUserCounterEntity {
     @Column(name = "id", nullable = false)
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(name = "user_id", nullable = false)
+    private Long userId;
+
+    @Column(name = "lottery_campaign_id", nullable = false)
+    private Long lotteryCampaignId;
 
     @Column(name = "remaining_draw_quota", nullable = false)
     private Integer remainingDrawQuota;

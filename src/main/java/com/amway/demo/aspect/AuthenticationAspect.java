@@ -47,7 +47,7 @@ public class AuthenticationAspect {
             .orElseThrow(RuntimeException::new); // TODO
 
         if (role.isEqualOrHigherThan(authentication.requiredRole())) {
-            UserContext.setInfo(new User(claims.get("uid", String.class)));
+            UserContext.setInfo(new User(claims.get("uid", Long.class)));
             return joinPoint.proceed();
         }
 

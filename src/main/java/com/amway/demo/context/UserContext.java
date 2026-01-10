@@ -1,15 +1,17 @@
 package com.amway.demo.context;
 
 import lombok.AllArgsConstructor;
+import lombok.Data;
 
 public class UserContext {
 
     private static final ThreadLocal<User> INFO = new ThreadLocal<>();
 
+    @Data
     @AllArgsConstructor
     public static class User {
 
-        private String uid;
+        private Long uid;
     }
 
     public static User getInfo() {

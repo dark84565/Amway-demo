@@ -5,6 +5,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
+// TODO
 @Data
 public class LotteryCampaignUpsertRequest {
 
@@ -12,6 +13,12 @@ public class LotteryCampaignUpsertRequest {
 
     @NotBlank
     private String name;
+
+    @NotNull
+    private Integer remainingDrawQuota;
+
+    @NotNull
+    private Integer maxDrawPerUser;
 
     @Valid
     @NotNull

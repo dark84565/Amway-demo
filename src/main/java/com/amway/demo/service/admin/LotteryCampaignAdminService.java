@@ -1,16 +1,13 @@
 package com.amway.demo.service.admin;
 
-import static java.util.Objects.isNull;
 import static org.apache.commons.lang3.ObjectUtils.notEqual;
 
 import com.amway.demo.controller.admin.request.LotteryCampaignUpsertRequest;
 import com.amway.demo.controller.admin.response.LotteryCampaignResponse;
-import com.amway.demo.service.admin.converter.LotteryConverter;
-import com.amway.demo.entity.LotteryCampaignEntity;
 import com.amway.demo.entity.LotteryCampaignPrizeEntity;
 import com.amway.demo.repository.LotteryCampaignPrizeRepository;
 import com.amway.demo.repository.LotteryCampaignRepository;
-import java.util.Optional;
+import com.amway.demo.service.admin.converter.LotteryConverter;
 import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -27,45 +24,41 @@ public class LotteryCampaignAdminService {
     private final LotteryConverter lotteryConverter;
 
     @Transactional
-    public Long upsertCampaign(LotteryCampaignUpsertRequest request) {
+    public Long createCampaign(LotteryCampaignUpsertRequest request) {
 
         validateProbabilityBp(request);
 
-        if (isNull(request.getCampaignId())) {
-            var campaign = lotteryConverter.toCampaignEntity(request);
-            campaignRepository.save(campaign);
+        var campaign = lotteryConverter.toCampaignEntity(request);
+        campaignRepository.save(campaign);
 
-            var prizes = lotteryConverter.toCampaignPrizeEntity(request,
-                campaign.getId());
-            campaignPrizeRepository.saveAll(prizes);
+        var prizes = lotteryConverter.toCampaignPrizeEntity(request,
+            campaign.getId());
+        campaignPrizeRepository.saveAll(prizes);
 
-            return campaign.getId();
-        } else {
-            Optional<LotteryCampaignEntity> dbCampaign = campaignRepository.findById(
-                request.getCampaignId());
-            if (dbCampaign.isEmpty()) {
-                throw new RuntimeException();
-            }
+        return campaign.getId();
+    }
 
-            var dbPrizes = campaignPrizeRepository.findAllByLotteryCampaignId(
-                request.getCampaignId());
-            var dbPrizeIds = dbPrizes.stream().map(LotteryCampaignPrizeEntity::getId)
-                .collect(Collectors.toSet());
-            var updatePrizes = lotteryConverter.toCampaignPrizeEntity(request);
-            var updatePrizeIds = updatePrizes.stream().map(LotteryCampaignPrizeEntity::getId)
-                .collect(Collectors.toSet());
+    @Transactional
+    public Long updateCampaignPrize(LotteryCampaignUpsertRequest request) {
 
-            var updateCampaign = lotteryConverter.toCampaignEntity(request);
+        validateProbabilityBp(request);
 
-            if (notEqual(dbPrizeIds, updatePrizeIds)) {
-                throw new RuntimeException();
-            }
+        var dbCampaign = campaignRepository.findById(request.getCampaignId()).orElseThrow();
 
-            campaignRepository.save(updateCampaign);
-            campaignPrizeRepository.saveAll(updatePrizes);
+        var dbPrizes = campaignPrizeRepository.findAllByLotteryCampaignId(dbCampaign.getId());
+        var dbPrizeIds = dbPrizes.stream().map(LotteryCampaignPrizeEntity::getId)
+            .collect(Collectors.toSet());
+        var updatePrizes = lotteryConverter.toCampaignPrizeEntity(request);
+        var updatePrizeIds = updatePrizes.stream().map(LotteryCampaignPrizeEntity::getId)
+            .collect(Collectors.toSet());
 
-            return updateCampaign.getId();
+        if (notEqual(dbPrizeIds, updatePrizeIds)) {
+            throw new RuntimeException();
         }
+
+        campaignPrizeRepository.saveAll(updatePrizes);
+
+        return dbCampaign.getId();
     }
 
     @Transactional
@@ -77,13 +70,10 @@ public class LotteryCampaignAdminService {
 
     public LotteryCampaignResponse getCampaign(Long campaignId) {
 
-        Optional<LotteryCampaignEntity> optCampaign = campaignRepository.findById(campaignId);
-        if (optCampaign.isEmpty()) {
-            throw new RuntimeException();
-        }
+        var campaign = campaignRepository.findById(campaignId).orElseThrow();
 
-        var campaign = optCampaign.get();
-        var prizes = campaignPrizeRepository.findAllByLotteryCampaignIdOrderBySegmentNoAsc(campaign.getId());
+        var prizes = campaignPrizeRepository.findAllByLotteryCampaignIdOrderBySegmentNoAsc(
+            campaign.getId());
 
         return lotteryConverter.toCampaignResponse(campaign, prizes);
     }

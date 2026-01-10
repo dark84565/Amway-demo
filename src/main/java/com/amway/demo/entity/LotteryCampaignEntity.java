@@ -30,6 +30,9 @@ public class LotteryCampaignEntity {
     @Column(name = "remaining_draw_quota", nullable = false)
     private Integer remainingDrawQuota;
 
+    @Column(name = "max_draw_per_user", nullable = false)
+    private Integer maxDrawPerUser;
+
     @CreatedDate
     @Column(name = "create_time", nullable = false)
     private LocalDateTime createTime;

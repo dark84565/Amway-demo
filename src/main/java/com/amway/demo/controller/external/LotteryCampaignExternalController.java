@@ -3,12 +3,10 @@ package com.amway.demo.controller.external;
 import com.amway.demo.annotation.Authentication;
 import com.amway.demo.controller.external.request.LotteryDrawRequest;
 import com.amway.demo.controller.external.response.LotteryCampaignResponse;
-import com.amway.demo.controller.external.response.LotteryDrawRecordResponse;
 import com.amway.demo.controller.external.response.LotteryDrawResponse;
 import com.amway.demo.enums.UserRole;
 import com.amway.demo.service.external.LotteryCampaignExternalService;
 import jakarta.validation.Valid;
-import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
@@ -40,13 +38,6 @@ public class LotteryCampaignExternalController {
     public ResponseEntity<LotteryDrawResponse> draw(
         @RequestBody @Valid LotteryDrawRequest request) {
 
-        return ResponseEntity.ok(null);
-    }
-
-    @Authentication
-    @GetMapping("/draw-record")
-    public ResponseEntity<List<LotteryDrawRecordResponse>> getDrawRecord() {
-
-        return ResponseEntity.ok(null);
+        return ResponseEntity.ok(lotteryCampaignService.drawLottery(request));
     }
 }
