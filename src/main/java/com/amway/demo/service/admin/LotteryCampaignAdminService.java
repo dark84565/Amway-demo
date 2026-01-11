@@ -10,8 +10,10 @@ import com.amway.demo.repository.LotteryCampaignRepository;
 import com.amway.demo.service.admin.converter.LotteryAdminConverter;
 import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 
 @Service
 @RequiredArgsConstructor
@@ -52,7 +54,7 @@ public class LotteryCampaignAdminService {
             .collect(Collectors.toSet());
 
         if (notEqual(dbPrizeIds, updatePrizeIds)) {
-            throw new RuntimeException();
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid parameter");
         }
 
         campaignPrizeRepository.saveAll(updatePrizes);
@@ -84,7 +86,7 @@ public class LotteryCampaignAdminService {
             request.getThirdPrize().getProbabilityBp();
 
         if (sum > 10000) {
-            throw new RuntimeException();
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid parameter");
         }
     }
 }

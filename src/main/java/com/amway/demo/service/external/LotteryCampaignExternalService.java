@@ -11,6 +11,7 @@ import com.amway.demo.entity.LotteryCampaignPrizeEntity;
 import com.amway.demo.entity.LotteryDrawRecordEntity;
 import com.amway.demo.entity.LotteryTicketEntity;
 import com.amway.demo.entity.LotteryUserCounterEntity;
+import com.amway.demo.exception.AuthenticationFailedException;
 import com.amway.demo.repository.LotteryCampaignPrizeRepository;
 import com.amway.demo.repository.LotteryCampaignRepository;
 import com.amway.demo.repository.LotteryDrawRecordRepository;
@@ -61,14 +62,14 @@ public class LotteryCampaignExternalService {
 
         Long uid = UserContext.getInfo().getUid();
         if (isNull(uid)) {
-            throw new RuntimeException();
+            throw new AuthenticationFailedException();
         }
 
         var campaign = campaignRepository.findById(request.getCampaignId()).orElseThrow();
         // 校驗抽獎活動抽獎次數
         Integer drawCount = request.getCount();
         if (campaign.getRemainingDrawQuota() < drawCount) {
-            throw new RuntimeException();
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "獎品已全數抽完");
         }
         Long campaignId = campaign.getId();
 
@@ -79,7 +80,7 @@ public class LotteryCampaignExternalService {
             : campaign.getRemainingDrawQuota();
         // 校驗使用者抽獎次數
         if (userRemainingDrawQuota <= 0 || drawCount > userRemainingDrawQuota) {
-            throw new RuntimeException();
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "超過抽獎次數");
         }
 
         var tickets = ticketRepository.findAllByUserIdAndLotteryCampaignIdAndStatus(
@@ -106,13 +107,15 @@ public class LotteryCampaignExternalService {
         transactionTemplate.executeWithoutResult(status -> {
             int markUsedCount = ticketRepository.markAsUsed(usedTicketIds);
             if (markUsedCount != usedTicketIds.size()) {
-                throw new RuntimeException();
+                throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "資料已更新，請重新整理後再操作");
             }
 
             if (dbUserCounter.isPresent()) {
                 if (userCounterRepository.decreaseRemainingDrawQuota(uid, campaignId, drawCount)
                     == 0) {
-                    throw new RuntimeException();
+                    throw new ResponseStatusException(HttpStatus.CONFLICT,
+                        "資料已更新，請重新整理後再操作");
                 }
             } else {
                 var createUserCounter = LotteryUserCounterEntity.builder()
@@ -124,7 +127,7 @@ public class LotteryCampaignExternalService {
             }
 
             if (campaignRepository.decreaseRemainingDrawQuota(campaignId, drawCount) == 0) {
-                throw new RuntimeException();
+                throw new ResponseStatusException(HttpStatus.CONFLICT, "獎品已全數抽完");
             }
 
             var drawRecords = new ArrayList<LotteryDrawRecordEntity>();
