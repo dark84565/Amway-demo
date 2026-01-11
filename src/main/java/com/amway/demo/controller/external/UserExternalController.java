@@ -1,5 +1,7 @@
 package com.amway.demo.controller.external;
 
+import static com.amway.demo.constant.AuthConst.ROLE;
+import static com.amway.demo.constant.AuthConst.UID;
 import static java.lang.String.format;
 
 import com.amway.demo.enums.UserRole;
@@ -18,7 +20,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/v1/user")
 public class UserExternalController {
 
-    @Value("${public_key}")
+    @Value("${private_key}")
     private String privateKey;
 
     @SneakyThrows
@@ -26,8 +28,8 @@ public class UserExternalController {
     public ResponseEntity<String> login() {
 
         var claims = new HashMap<String, Object>();
-        claims.put("uid", "12345678");
-        claims.put("role", UserRole.USER);
+        claims.put(UID, 12345678L);
+        claims.put(ROLE, UserRole.USER);
 
         String jwt = JwtUtils.generateJwt(privateKey, claims);
 

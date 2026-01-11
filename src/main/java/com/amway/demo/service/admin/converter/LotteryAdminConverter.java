@@ -11,7 +11,7 @@ import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
 @Mapper(componentModel = "spring")
-public interface LotteryConverter {
+public interface LotteryAdminConverter {
 
     @Mapping(target = "id", source = "campaignId")
     LotteryCampaignEntity toCampaignEntity(LotteryCampaignUpsertRequest source);
@@ -39,7 +39,7 @@ public interface LotteryConverter {
     }
 
     LotteryCampaignPrizeEntity toCampaignPrizeEntity(LotteryCampaignPrizeUpsertRequest prize,
-        Long campaignId, Integer segmentNo);
+        Long lotteryCampaignId, Integer segmentNo);
 
     LotteryCampaignResponse toCampaignResponse(LotteryCampaignEntity campaign,
         List<LotteryCampaignPrizeEntity> prizes);

@@ -8,8 +8,6 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import java.time.LocalDateTime;
 import lombok.Data;
-import org.springframework.data.annotation.CreatedDate;
-import org.springframework.data.annotation.LastModifiedDate;
 
 /**
  * 抽獎活動表
@@ -33,11 +31,9 @@ public class LotteryCampaignEntity {
     @Column(name = "max_draw_per_user", nullable = false)
     private Integer maxDrawPerUser;
 
-    @CreatedDate
-    @Column(name = "create_time", nullable = false)
+    @Column(name = "create_time", insertable = false, updatable = false)
     private LocalDateTime createTime;
 
-    @LastModifiedDate
-    @Column(name = "update_time", nullable = false)
+    @Column(name = "update_time", insertable = false, updatable = false)
     private LocalDateTime updateTime;
 }

@@ -16,14 +16,16 @@ import com.amway.demo.repository.LotteryCampaignRepository;
 import com.amway.demo.repository.LotteryDrawRecordRepository;
 import com.amway.demo.repository.LotteryTicketRepository;
 import com.amway.demo.repository.LotteryUserCounterRepository;
-import com.amway.demo.service.external.converter.LotteryConverter;
+import com.amway.demo.service.external.converter.LotteryExternalConverter;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.support.TransactionTemplate;
+import org.springframework.web.server.ResponseStatusException;
 
 @Service
 @RequiredArgsConstructor
@@ -39,7 +41,7 @@ public class LotteryCampaignExternalService {
 
     private final LotteryUserCounterRepository userCounterRepository;
 
-    private final LotteryConverter lotteryConverter;
+    private final LotteryExternalConverter lotteryExternalConverter;
 
     private final TransactionTemplate transactionTemplate;
 
@@ -52,7 +54,7 @@ public class LotteryCampaignExternalService {
         var prizes = campaignPrizeRepository.findAllByLotteryCampaignIdOrderBySegmentNoAsc(
             campaign.getId());
 
-        return lotteryConverter.toCampaignResponse(campaign, prizes);
+        return lotteryExternalConverter.toCampaignResponse(campaign, prizes);
     }
 
     public LotteryDrawResponse drawLottery(LotteryDrawRequest request) {
@@ -84,7 +86,7 @@ public class LotteryCampaignExternalService {
             uid, request.getCampaignId(), UNUSED);
         // 校驗抽獎券數量
         if (tickets.size() < drawCount) {
-            throw new RuntimeException();
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "抽獎券不足");
         }
 
         var prizes = campaignPrizeRepository.findAllByLotteryCampaignIdOrderBySegmentNoAsc(

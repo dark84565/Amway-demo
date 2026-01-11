@@ -12,8 +12,6 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.springframework.data.annotation.CreatedDate;
-import org.springframework.data.annotation.LastModifiedDate;
 
 /**
  * 使用者抽獎計數表
@@ -40,11 +38,9 @@ public class LotteryUserCounterEntity {
     @Column(name = "remaining_draw_quota", nullable = false)
     private Integer remainingDrawQuota;
 
-    @CreatedDate
-    @Column(name = "create_time", nullable = false)
+    @Column(name = "create_time", insertable = false, updatable = false)
     private LocalDateTime createTime;
 
-    @LastModifiedDate
-    @Column(name = "update_time", nullable = false)
+    @Column(name = "update_time", insertable = false, updatable = false)
     private LocalDateTime updateTime;
 }

@@ -11,7 +11,7 @@ public interface LotteryCampaignPrizeRepository extends
 
     List<LotteryCampaignPrizeEntity> findAllByLotteryCampaignId(Long lotteryCampaignId);
 
-    void deleteByCampaignId(Long campaignId);
+    void deleteByLotteryCampaignId(Long campaignId);
 
     List<LotteryCampaignPrizeEntity> findAllByLotteryCampaignIdOrderBySegmentNoAsc(
         Long lotteryCampaignId);

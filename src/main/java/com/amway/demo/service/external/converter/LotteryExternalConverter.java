@@ -7,7 +7,7 @@ import java.util.List;
 import org.mapstruct.Mapper;
 
 @Mapper(componentModel = "spring")
-public interface LotteryConverter {
+public interface LotteryExternalConverter {
 
     default LotteryCampaignResponse toCampaignResponse(LotteryCampaignEntity campaign,
         List<LotteryCampaignPrizeEntity> prizes) {

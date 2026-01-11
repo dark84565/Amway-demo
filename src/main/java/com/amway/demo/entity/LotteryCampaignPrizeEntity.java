@@ -7,12 +7,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import java.time.LocalDateTime;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
 import lombok.Data;
-import lombok.NoArgsConstructor;
-import org.springframework.data.annotation.CreatedDate;
-import org.springframework.data.annotation.LastModifiedDate;
 
 /**
  * 抽獎活動獎品關聯表
@@ -42,11 +37,9 @@ public class LotteryCampaignPrizeEntity {
     @Column(name = "probability_bp", nullable = false)
     private Integer probabilityBp;
 
-    @CreatedDate
-    @Column(name = "create_time", nullable = false)
+    @Column(name = "create_time", insertable = false, updatable = false)
     private LocalDateTime createTime;
 
-    @LastModifiedDate
-    @Column(name = "update_time", nullable = false)
+    @Column(name = "update_time", insertable = false, updatable = false)
     private LocalDateTime updateTime;
 }

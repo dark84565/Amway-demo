@@ -7,7 +7,7 @@ import com.amway.demo.controller.admin.response.LotteryCampaignResponse;
 import com.amway.demo.entity.LotteryCampaignPrizeEntity;
 import com.amway.demo.repository.LotteryCampaignPrizeRepository;
 import com.amway.demo.repository.LotteryCampaignRepository;
-import com.amway.demo.service.admin.converter.LotteryConverter;
+import com.amway.demo.service.admin.converter.LotteryAdminConverter;
 import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -21,18 +21,17 @@ public class LotteryCampaignAdminService {
 
     private final LotteryCampaignPrizeRepository campaignPrizeRepository;
 
-    private final LotteryConverter lotteryConverter;
+    private final LotteryAdminConverter lotteryAdminConverter;
 
     @Transactional
     public Long createCampaign(LotteryCampaignUpsertRequest request) {
 
         validateProbabilityBp(request);
 
-        var campaign = lotteryConverter.toCampaignEntity(request);
-        campaignRepository.save(campaign);
+        var campaign = lotteryAdminConverter.toCampaignEntity(request);
+        var dbCampaign = campaignRepository.save(campaign);
 
-        var prizes = lotteryConverter.toCampaignPrizeEntity(request,
-            campaign.getId());
+        var prizes = lotteryAdminConverter.toCampaignPrizeEntity(request, dbCampaign.getId());
         campaignPrizeRepository.saveAll(prizes);
 
         return campaign.getId();
@@ -48,7 +47,7 @@ public class LotteryCampaignAdminService {
         var dbPrizes = campaignPrizeRepository.findAllByLotteryCampaignId(dbCampaign.getId());
         var dbPrizeIds = dbPrizes.stream().map(LotteryCampaignPrizeEntity::getId)
             .collect(Collectors.toSet());
-        var updatePrizes = lotteryConverter.toCampaignPrizeEntity(request);
+        var updatePrizes = lotteryAdminConverter.toCampaignPrizeEntity(request);
         var updatePrizeIds = updatePrizes.stream().map(LotteryCampaignPrizeEntity::getId)
             .collect(Collectors.toSet());
 
@@ -65,7 +64,7 @@ public class LotteryCampaignAdminService {
     public void deleteCampaign(Long campaignId) {
 
         campaignRepository.deleteById(campaignId);
-        campaignPrizeRepository.deleteByCampaignId(campaignId);
+        campaignPrizeRepository.deleteByLotteryCampaignId(campaignId);
     }
 
     public LotteryCampaignResponse getCampaign(Long campaignId) {
@@ -75,7 +74,7 @@ public class LotteryCampaignAdminService {
         var prizes = campaignPrizeRepository.findAllByLotteryCampaignIdOrderBySegmentNoAsc(
             campaign.getId());
 
-        return lotteryConverter.toCampaignResponse(campaign, prizes);
+        return lotteryAdminConverter.toCampaignResponse(campaign, prizes);
     }
 
     private void validateProbabilityBp(LotteryCampaignUpsertRequest request) {

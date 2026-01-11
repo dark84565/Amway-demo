@@ -16,7 +16,7 @@ public interface LotteryTicketRepository extends JpaRepository<LotteryTicketEnti
     @Query(value = """
         UPDATE lottery_ticket
         SET status = 'USED'
-        WHERE id IN (:id)
+        WHERE id IN (:ids)
             AND status = 'UNUSED'
         """,
         nativeQuery = true)

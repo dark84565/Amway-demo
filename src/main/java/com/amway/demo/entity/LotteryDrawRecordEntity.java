@@ -11,8 +11,6 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.springframework.data.annotation.CreatedDate;
-import org.springframework.data.annotation.LastModifiedDate;
 
 /**
  * 抽獎記錄表
@@ -42,11 +40,9 @@ public class LotteryDrawRecordEntity {
     @Column(name = "lottery_ticket_id", nullable = false)
     private Long lotteryTicketId;
 
-    @CreatedDate
-    @Column(name = "create_time", nullable = false)
+    @Column(name = "create_time", insertable = false, updatable = false)
     private LocalDateTime createTime;
 
-    @LastModifiedDate
-    @Column(name = "update_time", nullable = false)
+    @Column(name = "update_time", insertable = false, updatable = false)
     private LocalDateTime updateTime;
 }

@@ -16,8 +16,8 @@ public interface LotteryUserCounterRepository extends
     @Query(value = """
         UPDATE lottery_user_counter
         SET remaining_draw_quota = remaining_draw_quota - :delta
-        WHERE userId = :userId
-            AND campaignId = :campaignId
+        WHERE user_id = :userId
+            AND lottery_campaign_id = :campaignId
             AND remaining_draw_quota >= :delta
         """,
         nativeQuery = true)

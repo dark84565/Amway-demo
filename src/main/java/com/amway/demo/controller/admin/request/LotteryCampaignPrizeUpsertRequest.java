@@ -9,7 +9,7 @@ import lombok.Data;
 @Data
 public class LotteryCampaignPrizeUpsertRequest {
 
-    private Long prizeId;
+    private Long id;
 
     @NotBlank
     private String name;
