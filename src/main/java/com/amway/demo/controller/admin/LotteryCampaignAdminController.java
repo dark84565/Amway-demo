@@ -1,8 +1,11 @@
 package com.amway.demo.controller.admin;
 
-import com.amway.demo.controller.admin.request.LotteryCampaignUpsertRequest;
+import com.amway.demo.controller.admin.request.LotteryCampaignCreateRequest;
+import com.amway.demo.controller.admin.request.LotteryCampaignUpdateRequest;
 import com.amway.demo.controller.admin.response.LotteryCampaignResponse;
 import com.amway.demo.service.admin.LotteryCampaignAdminService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
@@ -19,13 +22,21 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/lottery-campaign")
+@Tag(name = "後台抽獎活動 API")
 public class LotteryCampaignAdminController {
 
     private final LotteryCampaignAdminService lotteryCampaignService;
 
+    /**
+     * 創建抽獎活動
+     *
+     * @param request 抽獎請求參數
+     * @return 抽獎活動ID
+     */
+    @Operation(summary = "創建抽獎活動")
     @PostMapping
     public ResponseEntity<Long> createLotteryCampaign(
-        @RequestBody LotteryCampaignUpsertRequest request) {
+        @RequestBody LotteryCampaignCreateRequest request) {
 
         return ResponseEntity.ok(lotteryCampaignService.createCampaign(request));
     }
@@ -33,16 +44,23 @@ public class LotteryCampaignAdminController {
     /**
      * 更新獎池
      *
-     * @param request
-     * @return 抽獎活ID
+     * @param request 抽獎請求參數
+     * @return 抽獎活動ID
      */
+    @Operation(summary = "更新獎池")
     @PutMapping
     public ResponseEntity<Long> updateLotteryCampaignPrize(
-        @RequestBody LotteryCampaignUpsertRequest request) {
+        @RequestBody LotteryCampaignUpdateRequest request) {
 
         return ResponseEntity.ok(lotteryCampaignService.updateCampaignPrize(request));
     }
 
+    /**
+     * 刪除抽獎活動
+     *
+     * @param campaignId 抽獎活動ID
+     */
+    @Operation(summary = "刪除抽獎活動")
     @DeleteMapping("/{campaignId}")
     public ResponseEntity<Void> deleteLotteryCampaign(@PathVariable Long campaignId) {
 
@@ -51,6 +69,13 @@ public class LotteryCampaignAdminController {
         return ResponseEntity.ok().build();
     }
 
+    /**
+     * 查詢抽獎活動
+     *
+     * @param campaignId 抽獎活動ID
+     * @return 抽獎活動
+     */
+    @Operation(summary = "查詢抽獎活動")
     @GetMapping("/{campaignId}")
     public ResponseEntity<LotteryCampaignResponse> getLotteryCampaign(
         @PathVariable Long campaignId) {

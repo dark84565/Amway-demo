@@ -2,7 +2,8 @@ package com.amway.demo.service.admin;
 
 import static org.apache.commons.lang3.ObjectUtils.notEqual;
 
-import com.amway.demo.controller.admin.request.LotteryCampaignUpsertRequest;
+import com.amway.demo.controller.admin.request.LotteryCampaignCreateRequest;
+import com.amway.demo.controller.admin.request.LotteryCampaignUpdateRequest;
 import com.amway.demo.controller.admin.response.LotteryCampaignResponse;
 import com.amway.demo.entity.LotteryCampaignPrizeEntity;
 import com.amway.demo.repository.LotteryCampaignPrizeRepository;
@@ -25,8 +26,10 @@ public class LotteryCampaignAdminService {
 
     private final LotteryAdminConverter lotteryAdminConverter;
 
+    private static final int MAX_PROBABILITY_BP = 10000;
+
     @Transactional
-    public Long createCampaign(LotteryCampaignUpsertRequest request) {
+    public Long createCampaign(LotteryCampaignCreateRequest request) {
 
         validateProbabilityBp(request);
 
@@ -40,7 +43,7 @@ public class LotteryCampaignAdminService {
     }
 
     @Transactional
-    public Long updateCampaignPrize(LotteryCampaignUpsertRequest request) {
+    public Long updateCampaignPrize(LotteryCampaignUpdateRequest request) {
 
         validateProbabilityBp(request);
 
@@ -79,13 +82,24 @@ public class LotteryCampaignAdminService {
         return lotteryAdminConverter.toCampaignResponse(campaign, prizes);
     }
 
-    private void validateProbabilityBp(LotteryCampaignUpsertRequest request) {
+    private void validateProbabilityBp(LotteryCampaignCreateRequest request) {
 
         int sum = request.getFirstPrize().getProbabilityBp() +
             request.getSecondPrize().getProbabilityBp() +
             request.getThirdPrize().getProbabilityBp();
 
-        if (sum > 10000) {
+        if (sum > MAX_PROBABILITY_BP) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid parameter");
+        }
+    }
+
+    private void validateProbabilityBp(LotteryCampaignUpdateRequest request) {
+
+        int sum = request.getFirstPrize().getProbabilityBp() +
+            request.getSecondPrize().getProbabilityBp() +
+            request.getThirdPrize().getProbabilityBp();
+
+        if (sum > MAX_PROBABILITY_BP) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid parameter");
         }
     }

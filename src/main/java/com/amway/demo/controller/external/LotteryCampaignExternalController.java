@@ -11,6 +11,9 @@ import com.amway.demo.controller.external.response.LotteryDrawResponse;
 import com.amway.demo.enums.UserRole;
 import com.amway.demo.service.common.RedisService;
 import com.amway.demo.service.external.LotteryCampaignExternalService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import java.util.concurrent.TimeUnit;
 import lombok.RequiredArgsConstructor;
@@ -29,12 +32,20 @@ import org.springframework.web.server.ResponseStatusException;
 @RestController
 @RequestMapping("/api/v1/lottery-campaign")
 @RequiredArgsConstructor
+@Tag(name = "前台抽獎活動 API")
 public class LotteryCampaignExternalController {
 
     private final LotteryCampaignExternalService lotteryCampaignService;
 
     private final RedisService redisService;
 
+    /**
+     * 查詢抽獎活動
+     *
+     * @param campaignId 抽獎活動ID
+     * @return 抽獎活動
+     */
+    @Operation(summary = "查詢抽獎活動")
     @Authentication(requiredRole = UserRole.GUEST)
     @GetMapping("/{campaignId}")
     public ResponseEntity<LotteryCampaignResponse> getLotteryCampaign(
@@ -43,6 +54,18 @@ public class LotteryCampaignExternalController {
         return ResponseEntity.ok(lotteryCampaignService.getLotteryCampaign(campaignId));
     }
 
+    /**
+     * 抽獎
+     * <pre>
+     * 需登入後於 Header 帶上 Token
+     * @see com.amway.demo.controller.external.UserExternalController#login()
+     * </pre>
+     *
+     * @param request 抽獎活動ID, 抽獎次數
+     * @return 抽獎結果
+     */
+    @Operation(summary = "抽獎", description = "需登入後於 Header 帶上 Token")
+    @SecurityRequirement(name = "bearerAuth")
     @Authentication
     @PostMapping("/draw")
     public ResponseEntity<LotteryDrawResponse> draw(

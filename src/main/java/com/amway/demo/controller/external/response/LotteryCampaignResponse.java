@@ -1,5 +1,6 @@
 package com.amway.demo.controller.external.response;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import java.util.List;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -12,7 +13,9 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class LotteryCampaignResponse {
 
+    @Schema(description = "抽獎活動名稱")
     private String name;
 
+    @Schema(description = "所有獎品列表")
     private List<String> prizes;
 }
