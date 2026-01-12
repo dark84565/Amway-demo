@@ -77,7 +77,7 @@ public class LotteryCampaignExternalService {
             campaignId);
         int userRemainingDrawQuota = dbUserCounter.isPresent()
             ? dbUserCounter.get().getRemainingDrawQuota()
-            : campaign.getRemainingDrawQuota();
+            : campaign.getMaxDrawPerUser();
         // 校驗使用者抽獎次數
         if (userRemainingDrawQuota <= 0 || drawCount > userRemainingDrawQuota) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "超過抽獎次數");

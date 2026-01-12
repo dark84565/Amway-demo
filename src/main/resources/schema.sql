@@ -1,4 +1,4 @@
-CREATE TABLE `lottery_campaign` (
+CREATE TABLE IF NOT EXISTS `lottery_campaign` (
 `id` BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY COMMENT '主鍵',
 `name` VARCHAR(64) NOT NULL COMMENT '抽獎活動名稱',
 `remaining_draw_quota` INT NOT NULL COMMENT '剩餘抽獎次數',
@@ -7,7 +7,7 @@ CREATE TABLE `lottery_campaign` (
 `update_time` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新時間'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='抽獎活動表';
 
-CREATE TABLE `lottery_campaign_prize` (
+CREATE TABLE IF NOT EXISTS `lottery_campaign_prize` (
 `id` BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY COMMENT '主鍵',
 `lottery_campaign_id` BIGINT NOT NULL COMMENT '抽獎活動ID',
 `name` VARCHAR(64) NOT NULL COMMENT '獎品名稱',
@@ -19,7 +19,7 @@ CREATE TABLE `lottery_campaign_prize` (
 UNIQUE KEY `uk_lottery_campaign_id_segment_no` (`lottery_campaign_id`, `segment_no`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='抽獎活動獎品表';
 
-CREATE TABLE `lottery_ticket` (
+CREATE TABLE IF NOT EXISTS `lottery_ticket` (
 `id` BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY COMMENT '主鍵',
 `user_id` BIGINT NOT NULL COMMENT '用戶ID',
 `lottery_campaign_id` BIGINT NOT NULL COMMENT '抽獎活動ID',
@@ -29,7 +29,7 @@ CREATE TABLE `lottery_ticket` (
 INDEX `idx_user_id_lottery_campaign_id_status` (`user_id`, `lottery_campaign_id`, `status`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='抽獎券表';
 
-CREATE TABLE `lottery_draw_record` (
+CREATE TABLE IF NOT EXISTS `lottery_draw_record` (
 `id` BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY COMMENT '主鍵',
 `user_id` BIGINT NOT NULL COMMENT '用戶ID',
 `lottery_campaign_id` BIGINT NOT NULL COMMENT '抽獎活動ID',
@@ -40,7 +40,7 @@ CREATE TABLE `lottery_draw_record` (
 UNIQUE KEY `uk_lottery_ticket_id` (`lottery_ticket_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='抽獎記錄表';
 
-CREATE TABLE `lottery_user_counter` (
+CREATE TABLE IF NOT EXISTS `lottery_user_counter` (
 `id` BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY COMMENT '主鍵',
 `user_id` BIGINT NOT NULL COMMENT '用戶ID',
 `lottery_campaign_id` BIGINT NOT NULL COMMENT '抽獎活動ID',
